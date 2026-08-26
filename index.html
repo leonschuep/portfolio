@@ -11,7 +11,7 @@
  
 <div class="card">
   <div class="eyebrow">Überweisung</div>
-  <h1>für sportprothesen und weil sport kein mord ist</h1>
+  <h1>Zahlungsinformationen</h1>
  
   <dl>
     <div class="row">
@@ -43,11 +43,21 @@
     </div>
   </dl>
  
+  <div class="qr-section">
+    <div class="eyebrow">Direkt bezahlen</div>
+    <p class="qr-intro">Mit der Banking-App scannen &mdash; funktioniert mit allen SEPA-Apps in Deutschland, Österreich &amp; der Schweiz (GiroCode / EPC-QR).</p>
+    <div id="qrcode"></div>
+    <label class="amount-label" for="amount">Betrag (optional, in EUR)</label>
+    <input type="number" id="amount" class="amount-input" placeholder="frei wählbar" min="0" step="0.01">
+    <p class="qr-hint">Betrag eingeben, um ihn im Code zu hinterlegen &mdash; sonst trägt der Zahler ihn selbst in der App ein.</p>
+  </div>
+ 
   <footer>
     Für Überweisungen aus dem Ausland: IBAN und BIC genügen in den meisten Fällen. Bitte Angaben vor der Überweisung sorgfältig prüfen.
   </footer>
 </div>
  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
   function copyIban() {
     const iban = document.getElementById('iban').innerText.replace(/\s/g, '');
@@ -58,6 +68,50 @@
       setTimeout(() => { btn.innerText = original; }, 1500);
     });
   }
+ 
+  // GiroCode / EPC-QR-Code (SEPA Credit Transfer, Standard EPC069-12)
+  const NAME = 'Herr Leon Schuep';       // max. 70 Zeichen, keine Umlaute empfohlen
+  const IBAN = 'CH8400770251237282002';   // ohne Leerzeichen
+  const BIC = 'BKBBCHBB';
+  const PURPOSE_TEXT = 'Spende';          // Verwendungszweck, max. 140 Zeichen
+ 
+  let qr = null;
+ 
+  function buildEpcPayload(amount) {
+    const amountLine = amount ? 'EUR' + amount.toFixed(2) : '';
+    return [
+      'BCD',
+      '002',
+      '1',
+      'SCT',
+      BIC,
+      NAME,
+      IBAN,
+      amountLine,
+      '',
+      '',
+      PURPOSE_TEXT
+    ].join('\n');
+  }
+ 
+  function renderQr() {
+    const amountInput = document.getElementById('amount');
+    const amount = parseFloat(amountInput.value);
+    const payload = buildEpcPayload(isNaN(amount) ? null : amount);
+ 
+    document.getElementById('qrcode').innerHTML = '';
+    qr = new QRCode(document.getElementById('qrcode'), {
+      text: payload,
+      width: 200,
+      height: 200,
+      colorDark: '#1c2b24',
+      colorLight: '#fffdf9',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+ 
+  document.getElementById('amount').addEventListener('input', renderQr);
+  renderQr();
 </script>
 
 <style>
