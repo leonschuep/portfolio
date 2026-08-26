@@ -1,4 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="de">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahlungsinformationen</title>
+<link rel="stylesheet" href="zahlungsinformationen.css">
+</head>
+<body>
+ 
+<div class="card">
+  <div class="eyebrow">Überweisung</div>
+  <h1>für sportprothesen und weil sport kein mord ist</h1>
+ 
+  <dl>
+    <div class="row">
+      <dt>Kontoinhaber</dt>
+      <dd>Herr Leon Schüep</dd>
+    </div>
+    <div class="row">
+      <dt>Adresse</dt>
+      <dd>Weizenstrasse 10<br>4125 Riehen<br>Schweiz</dd>
+    </div>
+    <div class="row">
+      <dt>IBAN</dt>
+      <dd>
+        <span class="iban" id="iban">CH84 0077 0251 2372 8200 2</span><br>
+        <button class="copy-btn" onclick="copyIban()" id="copyBtn">IBAN kopieren</button>
+      </dd>
+    </div>
+    <div class="row">
+      <dt>Bank</dt>
+      <dd>Basler Kantonalbank</dd>
+    </div>
+    <div class="row">
+      <dt>BIC / SWIFT</dt>
+      <dd>BKBBCHBB</dd>
+    </div>
+    <div class="row">
+      <dt>Clearing-Nr.</dt>
+      <dd>770</dd>
+    </div>
+  </dl>
+ 
+  <footer>
+    Für Überweisungen aus dem Ausland: IBAN und BIC genügen in den meisten Fällen. Bitte Angaben vor der Überweisung sorgfältig prüfen.
+  </footer>
+</div>
+ 
+<script>
+  function copyIban() {
+    const iban = document.getElementById('iban').innerText.replace(/\s/g, '');
+    navigator.clipboard.writeText(iban).then(() => {
+      const btn = document.getElementById('copyBtn');
+      const original = btn.innerText;
+      btn.innerText = 'Kopiert';
+      setTimeout(() => { btn.innerText = original; }, 1500);
+    });
+  }
+</script>
+
+<style>
+  body {
+    background-image: url('hintergrund2.jpeg');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-position: center;
+  }
+</style>
+ 
+</body>
+</html>
+
+
+
+
+
+
+
+<!--<head>
     <meta charset="UTF-8">
     <title>Portfolio</title>
 
@@ -160,4 +240,4 @@
 
 </div>
 
-</body>
+</body> -->
